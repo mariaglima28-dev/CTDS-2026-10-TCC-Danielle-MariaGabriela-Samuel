@@ -1,0 +1,489 @@
+6. RELATÓRIO DE TESTES DE SOFTWARE 
+A documentação de testes do sistema AprimorAI foi elaborada com o objetivo  de verificar o funcionamento das funcionalidades desenvolvidas, identificar possíveis  falhas e validar o atendimento aos requisitos estabelecidos. 
+O Plano de Teste apresenta os cenários, casos de teste, pré-condições,  procedimentos de execução e resultados esperados, contemplando os perfis de  Gestor, Professor e Aluno, bem como os caminhos Feliz, Triste e Excepcional. 
+O Relatório de Teste registra os resultados obtidos durante a execução dos  testes, indicando as funcionalidades verificadas, os comportamentos observados, as  falhas identificadas e as respectivas evidências. 
+6.1 PLANO DE TESTE 
+6.1.1 Cenário de Teste: CT-GE-01 — Validar gerenciamento de  usuários e instituição 
+Objetivo: Verificar se o gestor consegue administrar os usuários e os recursos  de sua instituição. 
+Casos de Teste Associados:
+ID do Caso de  Teste
+Título do Caso  de Teste
+Pré-condições 
+Passos de  Execução
+Resultado  
+Esperado
+CT-GE-F-01  
+(Caminho Feliz) 
+Login do gestor
+Gestor  
+cadastrado e  ativo.
+1. Acessar a página  de login. 2. Autenticar com  uma email e senha  no Google corretas. 3. Aguardar o  redirecionamento.
+Resposta: Acesso  autorizado e  exibição do  dashboard do  gestor.
+CT-GE-F-02 
+(Caminho Feliz) 
+Cadastrar turma
+Gestor  
+autenticado e  vinculado a uma  instituição.
+1. Acessar  gerenciamento de  turmas. 
+2. Selecionar  cadastrar turma. 3. Informar os dados  obrigatórios. 
+4. Salvar.
+Resposta: Turma  cadastrada e  exibida na  listagem.
+
+
+
+CT-GE-T-03 
+(Caminho Triste)
+Cadastrar aluno  com e-mail  duplicado
+Já existe um  usuário com o e mail informado.
+1. Acessar cadastro  de alunos. 2. Informar um e-mail  já cadastrado. 3. Tentar salvar.
+Resposta: 
+Cadastro  
+recusado e  mensagem de  duplicidade  
+apresentada.
+CT-GE-T-04  
+(Caminho Triste)
+Login com  credenciais  
+inválidas
+Página de login  disponível.
+1. Acessar o login. 2. Tentar autenticar  com uma conta  desativada. 
+3. Confirmar a  tentativa.
+Resposta: Acesso  negado e  mensagem de erro  apresentada.
+CT-GE-E-05 
+(Caminho  
+Excepcional)
+Acesso a dados  de outra  instituição
+Gestor  
+autenticado em  uma instituição e  existência de  dados de outra  instituição.
+1. Tentar acessar um  registro pertencente  a outra instituição. 2. Observar a  resposta.
+Resposta: Acesso  negado e dados  protegidos.
+CT-GE-E-06  
+(Caminho  
+Excepcional)
+Acesso de  gestor sem  sessão ativa
+Usuário não  autenticado.
+1. Tentar acessar  diretamente uma  página restrita do  gestor. 
+2. Observar o  comportamento.
+Resposta: Acesso  bloqueado e  redirecionamento  para login.
+
+
+
+6.1.2 Cenário de Teste: CT-PR-01 — Validar gerenciamento de  aulas e quizzes 
+Objetivo: Verificar se o professor consegue organizar conteúdos educacionais,  disponibilizar atividades e acompanhar o desempenho dos alunos. Casos de Teste Associados:
+ID do Caso de  Teste
+Título do Caso  de Teste
+Pré-condições 
+Passos de  
+Execução
+Resultado  
+Esperado
+CT-PR-F-01  
+(Caminho Feliz) 
+Criar aula
+Professor  
+autenticado e  com disciplinas  e turmas  
+disponíveis.
+1. Acessar  
+gerenciamento de  aulas. 
+2. Selecionar criar  aula. 
+3. Preencher as  
+informações. 
+4. Salvar.
+Resposta: Aula  
+cadastrada e  
+armazenada  
+corretamente.
+
+
+
+CT-PR-F-02  
+(Caminho Feliz)
+Aplicar quiz a  uma turma
+Quiz  
+cadastrado e  turma atribuída  ao professor.
+1. Acessar  
+gerenciamento de  aplicações de  
+quizzes. 
+2. Selecionar um  
+quiz. 
+3. Escolher a turma e  as configurações. 
+4. Confirmar a  
+aplicação.
+Resposta: 
+Aplicação registrada  e disponibilizada  aos alunos  
+selecionados.
+CT-PR-T-03  
+(Caminho Triste)
+Criar quiz sem  questões
+Professor  
+autenticado e  formulário de  quiz disponível.
+1. Iniciar a criação de  um quiz. 
+2. Preencher os  
+dados gerais. 
+3. Não adicionar  
+questões. 
+4. Tentar salvar.
+Resposta: Sistema  impede o cadastro  de um quiz  
+incompleto,  
+conforme as regras  de validação.
+CT-PR-T-04  
+(Caminho Triste)
+Anexar arquivo  em formato  
+não permitido
+Professor  
+autenticado e  formulário de  aula com  
+anexos  
+disponível.
+1. Acessar criação ou  edição de aula. 
+2. Selecionar um  
+arquivo em formato  não permitido. 
+3. Tentar enviar.
+Resposta: Arquivo  recusado e  
+mensagem  
+informando os  
+formatos permitidos.
+CT-PR-E-05  
+(Caminho  
+Excepcional)
+Acessar turma  não atribuída
+Professor  
+autenticado e  existência de  turma não  
+vinculada a ele.
+1. Tentar acessar  
+diretamente os dados  da turma. 
+2. Observar a  
+resposta.
+Resposta: Acesso  bloqueado e  
+informações da  
+turma protegidas.
+CT-PR-E-06  
+(Caminho  
+Excepcional)
+Enviar anexo  acima do limite  permitido
+Professor  
+autenticado e  formulário de  anexos  
+disponível.
+1. Acessar criação de  aula. 
+2. Selecionar arquivo  acima do limite  
+estabelecido. 
+3. Tentar enviar.
+Resposta: Upload  bloqueado e  
+mensagem sobre o  limite de tamanho  apresentada.
+
+
+
+6.1.3 Cenário de Teste: CT-AL-01 — Validar acesso às aulas,  atividades e quizzes 
+Objetivo: Verificar se o aluno consegue acessar os conteúdos disponibilizados  pelo professor, realizar atividades e acompanhar seus resultados.
+Casos de Teste Associados:
+ID do Caso de  Teste
+Título do Caso  de Teste
+Pré-condições 
+Passos de  
+Execução
+Resultado  
+Esperado
+CT-AL-F-01 
+(Caminho Feliz)
+Consultar  
+resultados e  
+conquistas
+Aluno autenticado  e existência de  resultados  
+registrados.
+1. Acessar a área  de resultados. 
+2. Consultar o  
+desempenho. 
+3. Acessar as  
+conquistas.
+Resposta: 
+Sistema  
+apresenta os  
+resultados e as  conquistas  
+correspondentes  ao desempenho  registrado
+CT-AL-F-02  
+(Caminho Feliz)
+Responder quiz  disponibilizado
+Aluno autenticado  e quiz aplicado à  sua turma dentro  do período  
+permitido.
+1. Acessar os  
+quizzes  
+disponíveis. 
+2. Selecionar um  quiz. 
+3. Responder às  questões. 
+4. Finalizar a  
+tentativa.
+Resposta: 
+Respostas  
+registradas e  
+tentativa finalizada  corretamente.
+CT-AL-T-03  
+(Caminho Triste)
+Finalizar quiz sem  responder  
+questões  
+obrigatórias
+Aluno autenticado  e quiz com  
+questões  
+obrigatórias sem  resposta.
+1. Acessar um  
+quiz. 
+2. Deixar  
+questões sem  
+resposta. 
+3. Tentar finalizar.
+Resposta: 
+Sistema informa  as questões  
+pendentes e  
+impede a  
+finalização,  
+conforme as  
+regras  
+estabelecidas.
+CT-AL-T-04  
+(Caminho Triste)
+Realizar tentativa  acima do limite  permitido
+Quiz aplicado com  limite de tentativas  atingido.
+1. Acessar o quiz. 2. Tentar iniciar  uma nova  
+tentativa.
+Resposta: Nova  tentativa  
+bloqueada e  
+mensagem  
+informando o  
+limite atingido.
+CT-AL-E-05  
+(Caminho  
+Excepcional)
+Atualizar página  durante o envio do  quiz
+Aluno  
+respondendo a  um quiz.
+1. Responder  
+algumas  
+questões. 
+2. Atualizar a  
+página durante o  processo. 
+3. Verificar o  
+estado da  
+tentativa.
+Resposta: 
+Sistema preserva  ou trata  
+corretamente o  estado da  
+tentativa, sem  
+registrar respostas  duplicadas ou  
+finalizar  
+indevidamente.
+CT-AL-E-06  
+(Caminho  
+Excepcional)
+Perder conexão  durante o envio  das respostas
+Aluno  
+respondendo a  um quiz e  
+possibilidade de 
+1. Responder às  questões. 
+2. Interromper a  conexão.
+Resposta: 
+Sistema informa a  falha e não  
+apresenta uma 
+
+
+
+
+
+
+
+simular perda de  conexão.
+3. Tentar enviar  as respostas.
+confirmação falsa  de envio.
+
+
+
+6.2 RELATÓRIO DE TESTE 
+A realização dos testes no sistema AprimorAI tem como finalidade verificar o  funcionamento das funcionalidades desenvolvidas e avaliar sua conformidade com os  requisitos estabelecidos. Considera-se os perfis de Gestor, Professor e Aluno,  abrangendo situações de uso esperado, entradas inválidas e condições excepcionais. 
+A partir da execução dos casos de teste, é possível verificar o comportamento  do sistema, avaliar os mecanismos de validação e controle de acesso, além de  identificar possíveis inconsistências que poderiam comprometer a experiência dos  usuários. 
+Os testes contribuem para a validação das funcionalidades implementadas e  para o aprimoramento da qualidade, segurança e confiabilidade do sistema. Dessa  forma, a documentação dos resultados constitui uma evidência do processo de  verificação e validação realizado durante o desenvolvimento do AprimorAI. 
+6.2.1 Cenário CT-GE-01 — Gerenciamento de usuários e  instituição 
+Objetivo: Verificar se o gestor consegue administrar os usuários e os recursos  de sua instituição.
+ID 
+Caso de teste 
+Resultado  
+esperado
+Resultado  
+obtido
+Status
+CT-GE-F-01 
+Login do gestor 
+Acesso  
+autorizado e  
+exibição do  
+dashboard.
+A preencher 
+APROVADO 
+CT-GE-F-02 
+Cadastrar turma 
+Turma  
+cadastrada e  
+exibida na  
+listagem.
+A preencher 
+APROVADO 
+CT-GE-T-03 
+Cadastrar aluno  com e-mail  
+duplicado
+Cadastro  
+recusado e  
+mensagem de  
+duplicidade.
+A preencher 
+APROVADO 
+CT-GE-T-04 
+Login com  
+credenciais  
+inválidas
+Acesso negado e  mensagem de  
+erro.
+A preencher 
+APROVADO 
+
+
+
+CT-GE-E-05 
+Acesso a dados  de outra  
+instituição
+Acesso negado e  dados  
+protegidos.
+A preencher 
+APROVADO 
+CT-GE-E-06 
+Acesso de gestor  sem sessão ativa
+Acesso  
+bloqueado e  
+redirecionamento  para login.
+A preencher 
+APROVADO 
+
+
+
+6.2.2. Cenário CT-PR-01 — Gerenciamento de aulas e  quizzes 
+Objetivo: Verificar se o professor consegue organizar conteúdos educacionais,  disponibilizar atividades e acompanhar o desempenho dos alunos. 
+ID 
+Caso de teste 
+Resultado  
+esperado
+Resultado  
+obtido
+Status
+CT-PR-F-01 
+Criar aula 
+Aula cadastrada  e armazenada  
+corretamente.
+A preencher 
+APROVADO 
+CT-PR-F-02 
+Aplicar quiz a  
+uma turma
+Quiz  
+disponibilizado  aos alunos  
+selecionados.
+A preencher 
+APROVADO 
+CT-PR-T-03 
+Criar quiz sem  
+questões
+Sistema impede  o cadastro de  
+quiz incompleto.
+A preencher 
+APROVADO 
+CT-PR-T-04 
+Anexar arquivo  em formato não  permitido
+Arquivo recusado  e mensagem  
+informativa.
+A preencher 
+APROVADO 
+CT-PR-E-05 
+Acessar turma  
+não atribuída
+Acesso  
+bloqueado e  
+informações  
+protegidas.
+A preencher 
+APROVADO 
+CT-PR-E-06 
+Enviar anexo  
+acima do limite  permitido
+Upload  
+bloqueado e  
+mensagem sobre  o limite.
+A preencher 
+APROVADO 
+
+
+
+6.2.3. Cenário CT-AL-01 — Acesso às aulas, atividades e  quizzes 
+Objetivo: Verificar se o aluno consegue acessar os conteúdos disponibilizados  pelo professor, realizar atividades e acompanhar seus resultados.
+ID 
+Caso de teste 
+Resultado  
+esperado
+Resultado  
+obtido
+Status
+CT-AL-F-01 
+Consultar  
+resultados e  
+conquistas
+Resultados e  
+conquistas  
+apresentados  
+corretamente.
+A preencher 
+APROVADO 
+CT-AL-F-02 
+Responder quiz  disponibilizado
+Respostas  
+registradas e 
+A preencher 
+APROVADO 
+
+
+
+
+
+
+
+tentativa  
+finalizada.
+
+
+
+
+CT-AL-T-03 
+Finalizar quiz  
+sem responder  questões  
+obrigatórias
+Sistema informa  pendências e  
+impede a  
+finalização.
+A preencher 
+APROVADO 
+CT-AL-T-04 
+Realizar tentativa  acima do limite  permitido
+Nova tentativa  
+bloqueada.
+A preencher 
+APROVADO 
+CT-AL-E-05 
+Atualizar página  durante o envio  do quiz
+Estado da  
+tentativa tratado  corretamente,  
+sem duplicidade.
+A preencher 
+APROVADO 
+CT-AL-E-06 
+Perder conexão  durante o envio  das respostas
+Sistema informa  a falha e não  
+confirma envio  
+indevidamente.
+A preencher 
+APROVADO 
+
+
+
+6.2.3. Resumo dos resultados 
+Após a execução dos testes previstos no Plano de Teste do AprimorAI,  verificou-se que todos os casos executados apresentaram resultados compatíveis  com os resultados esperados, sendo considerados aprovados.
